@@ -30,7 +30,7 @@ button:disabled{opacity:.6}
 if(!document.querySelector('meta[name="viewport"]')){const v=document.createElement("meta");v.name="viewport";v.content="width=device-width,initial-scale=1";document.head.appendChild(v)}
 const URL_="https://mjpykdnwgkxacpafkmct.supabase.co/rest/v1/enquries";
 const KEY="sb_publishable_aBpmJIhzUUMlxoTv8MKWuw_DFYgpL0N";
-const SOURCES=["Website","Indeed","LinkedIn","Reference"];
+const SOURCES=["Website","IndiaMart","Google","Tradmart","Social media","Reference"];
 // Link me ?source=Indeed lagane par wahi option pehle se select hoga
 const wanted=(new URLSearchParams(location.search).get("source")||"").toLowerCase();
 const SOURCE=SOURCES.find(s=>s.toLowerCase()===wanted)||"Website";
