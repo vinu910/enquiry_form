@@ -40,9 +40,12 @@ const F=[
  {k:"Monthly Requirment",l:"Monthly Requirement",n:1},{k:"Industry",l:"Industry"},{k:"Payment Terms",l:"Payment Terms"},
  {k:"Source",l:"Source",o:SOURCES}];
 const $=i=>document.getElementById(i);
-$("ff").innerHTML=F.map((f,i)=>`<div><label for="f${i}">${f.l}${f.r?" *":""}</label>${f.o
- ?`<select id="f${i}" data-k="${f.k}">${f.o.map(s=>`<option${s===SOURCE?" selected":""}>${s}</option>`).join("")}</select>`
- :`<input id="f${i}" data-k="${f.k}" type="${f.t||"text"}">`}</div>`).join("");
+$("ff").innerHTML=F.map((f,i)=>{
+ const field=f.o
+  ?'<select id="f'+i+'" data-k="'+f.k+'">'+f.o.map(s=>'<option'+(s===SOURCE?' selected':'')+'>'+s+'</option>').join("")+'</select>'
+  :'<input id="f'+i+'" data-k="'+f.k+'" type="'+(f.t||"text")+'">';
+ return '<div><label for="f'+i+'">'+f.l+(f.r?" *":"")+'</label>'+field+'</div>';
+}).join("");
 
 const show=(c,t)=>{$("msg").className="msg "+c;$("msg").textContent=t};
 // Pending enquiries: browser me save, baad me apne aap bheji jaati hain
