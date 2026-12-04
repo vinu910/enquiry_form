@@ -34,15 +34,16 @@ const SOURCES=["Website","Indeed","LinkedIn","Reference"];
 // Link me ?source=Indeed lagane par wahi option pehle se select hoga
 const wanted=(new URLSearchParams(location.search).get("source")||"").toLowerCase();
 const SOURCE=SOURCES.find(s=>s.toLowerCase()===wanted)||"Website";
+const TERMS=["Advance","Cash","30 Days","45 Days","60 Days","90 Days"];
 const F=[
  {k:"Name",l:"Name",r:1},{k:"Company Name",l:"Company Name"},{k:"Department",l:"Department"},
  {k:"Mobile",l:"Mobile",n:1,r:1,t:"tel"},{k:"Email",l:"Email",t:"email"},{k:"Product Requirment",l:"Product Requirement"},
- {k:"Monthly Requirment",l:"Monthly Requirement",n:1},{k:"Industry",l:"Industry"},{k:"Payment Terms",l:"Payment Terms"},
+ {k:"Monthly Requirment",l:"Monthly Requirement",n:1},{k:"Industry",l:"Industry"},{k:"Payment Terms",l:"Payment Terms",o:TERMS,p:"Select"},
  {k:"Source",l:"Source",o:SOURCES}];
 const $=i=>document.getElementById(i);
 $("ff").innerHTML=F.map((f,i)=>{
  const field=f.o
-  ?'<select id="f'+i+'" data-k="'+f.k+'">'+f.o.map(s=>'<option'+(s===SOURCE?' selected':'')+'>'+s+'</option>').join("")+'</select>'
+  ?'<select id="f'+i+'" data-k="'+f.k+'">'+(f.p?'<option value="">'+f.p+'</option>':'')+f.o.map(s=>'<option'+(f.k==="Source"&&s===SOURCE?' selected':'')+'>'+s+'</option>').join("")+'</select>'
   :'<input id="f'+i+'" data-k="'+f.k+'" type="'+(f.t||"text")+'">';
  return '<div><label for="f'+i+'">'+f.l+(f.r?" *":"")+'</label>'+field+'</div>';
 }).join("");
