@@ -1,346 +1,92 @@
-
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Enquiry Form</title>
-
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Send Enquiry</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  background: #f5f5f5;
-}
-
-.enquiry-container {
-  position: relative;
-  max-width: 750px;
-  margin: 20px auto;
-  padding: 30px;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.10);
-}
-
-/* Developer Name */
-.developer-credit {
-  text-align: right;
-  color: #4a0e2e;
-  font-size: 13px;
-  font-weight: bold;
-  margin-bottom: 18px;
-  letter-spacing: 0.5px;
-}
-
-.enquiry-container h2 {
-  text-align: center;
-  color: #4a0e2e;
-  margin: 0 0 25px;
-  font-size: 26px;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-}
-
-.form-group {
-  width: 100%;
-}
-
-.form-group.full {
-  grid-column: 1 / -1;
-}
-
-.form-group label {
-  display: block;
-  font-size: 14px;
-  font-weight: bold;
-  margin-bottom: 7px;
-  color: #333333;
-}
-
-.form-group input,
-.form-group select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #cccccc;
-  border-radius: 6px;
-  font-size: 15px;
-  outline: none;
-  background: #ffffff;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-  border-color: #4a0e2e;
-  box-shadow: 0 0 3px rgba(74,14,46,0.2);
-}
-
-.submit-btn {
-  width: 100%;
-  margin-top: 22px;
-  padding: 15px;
-  background: #4a0e2e;
-  color: #ffffff;
-  font-size: 17px;
-  font-weight: bold;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.submit-btn:hover {
-  background: #691644;
-}
-
-.submit-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-#formMessage {
-  text-align: center;
-  margin-top: 18px;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-@media(max-width:600px) {
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .enquiry-container {
-    padding: 20px;
-    margin: 10px auto;
-  }
-
-  .enquiry-container h2 {
-    font-size: 22px;
-  }
-}
-</style>
-
-</head>
-
-<body>
-
-<div class="enquiry-container">
-
-  <!-- DEVELOPER NAME TOP RIGHT -->
-  <div class="developer-credit">
-    Jaipal Developer
-  </div>
-
-  <h2>ENQUIRY FORM</h2>
-
-  <form
-    id="enquiryForm"
-    method="POST"
-    action="https://script.google.com/macros/s/AKfycby8X3YcE-f4dfynuZM3aMx6OyRqbW9IFo1287XvYooDocLnwI5HLQW3bwKYcNlrMX8C/exec"
-    target="hidden_iframe"
-  >
-
-    <div class="form-grid">
-
-      <!-- NAME -->
-      <div class="form-group">
-        <label>Name *</label>
-        <input
-          type="text"
-          name="name"
-          placeholder="Enter Your Name"
-          required
-        >
-      </div>
-
-      <!-- COMPANY -->
-      <div class="form-group">
-        <label>Company Name</label>
-        <input
-          type="text"
-          name="company"
-          placeholder="Enter Company Name"
-        >
-      </div>
-
-      <!-- DEPARTMENT -->
-      <div class="form-group">
-        <label>Department</label>
-        <input
-          type="text"
-          name="department"
-          placeholder="Enter Department"
-        >
-      </div>
-
-      <!-- MOBILE -->
-      <div class="form-group">
-        <label>Mobile *</label>
-        <input
-          type="tel"
-          name="mobile"
-          placeholder="Enter Mobile Number"
-          required
-        >
-      </div>
-
-      <!-- EMAIL -->
-      <div class="form-group">
-        <label>Email</label>
-        <input
-          type="email"
-          name="email"
-          placeholder="Enter Email"
-        >
-      </div>
-
-      <!-- PRODUCT REQUIREMENT -->
-      <div class="form-group">
-        <label>Product Requirment</label>
-        <input
-          type="text"
-          name="productRequirement"
-          placeholder="Enter Product Requirment"
-        >
-      </div>
-
-      <!-- MONTHLY REQUIREMENT -->
-      <div class="form-group">
-        <label>Monthly Requirment</label>
-        <input
-          type="text"
-          name="monthlyRequirement"
-          placeholder="Enter Monthly Requirment"
-        >
-      </div>
-
-      <!-- INDUSTRY -->
-      <div class="form-group">
-        <label>Industry</label>
-        <input
-          type="text"
-          name="industry"
-          placeholder="Enter Industry"
-        >
-      </div>
-
-      <!-- PAYMENT TERMS -->
-      <div class="form-group">
-        <label>Payment Terms</label>
-
-        <select name="paymentTerms">
-          <option value="">Select Payment Terms</option>
-          <option value="Advance Payment">Advance Payment</option>
-          <option value="Cash">Cash</option>
-          <option value="7 Days">7 Days</option>
-          <option value="15 Days">15 Days</option>
-          <option value="30 Days">30 Days</option>
-          <option value="45 Days">45 Days</option>
-          <option value="60 Days">60 Days</option>
-          <option value="90 Days">90   Days</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
-
-      <!-- SOURCE -->
-      <div class="form-group full">
-        <label>Source</label>
-
-        <select name="source">
-          <option value="Website">Website</option>
-          <option value="Google">Google</option>
-          <option value="IndiaMART">IndiaMART</option>
-           <option value="Tradeindia">Tradeindia</option>
-          <option value="Reference">Reference</option>
-          <option value="Social Media">Social Media</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
-
-    </div>
-
-    <!-- SUBMIT BUTTON -->
-    <button
-      type="submit"
-      class="submit-btn"
-      id="submitBtn"
-    >
-      SUBMIT ENQUIRY
-    </button>
-
-    <p id="formMessage"></p>
-
-  </form>
-
-  <!-- HIDDEN IFRAME -->
-  <iframe
-    name="hidden_iframe"
-    id="hidden_iframe"
-    style="display:none;"
-  ></iframe>
-
-</div>
-
+:root{--p:#4a0e2e;--bd:#e4dce1;--mut:#7d6a74}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f6f3f5;color:#2a1a23}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{color:var(--p);margin:8px 0 14px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:6px;font:inherit;background:#fff;color:inherit}
+button{background:var(--p);color:#fff;border:0;border-radius:6px;padding:10px 20px;cursor:pointer;font:inherit;margin-top:16px}
+button:disabled{opacity:.6}
+.msg{margin-top:12px;padding:10px;border-radius:6px;display:none}
+.ok{display:block;background:#e6f5ec;color:#1b7f4b}.err{display:block;background:#fbeae8;color:#c0392b}
+.hp{position:absolute;left:-9999px}
+</style></head><body>
+<main>
+<h2>New Enquiry</h2>
+<form class="card" id="form" novalidate>
+ <div class="grid" id="ff"></div>
+ <input class="hp" id="hp" tabindex="-1" autocomplete="off">
+ <button id="save" type="submit">Submit Enquiry</button>
+ <div id="msg" class="msg" role="status"></div>
+</form>
+</main>
 <script>
+const URL_="https://mjpykdnwgkxacpafkmct.supabase.co/rest/v1/enquries";
+const KEY="sb_publishable_aBpmJIhzUUMlxoTv8MKWuw_DFYgpL0N";
+const SOURCES=["Website","IndiaMart","Google","Tradeindia","Social Media","Reference"];
+// Link me ?source=Indeed lagane par wahi option pehle se select hoga
+const wanted=(new URLSearchParams(location.search).get("source")||"").toLowerCase();
+const SOURCE=SOURCES.find(s=>s.toLowerCase()===wanted)||"Website";
+const F=[
+ {k:"Name",l:"Name",r:1},{k:"Company Name",l:"Company Name"},{k:"Department",l:"Department"},
+ {k:"Mobile",l:"Mobile",n:1,r:1,t:"tel"},{k:"Email",l:"Email",t:"email"},{k:"Product Requirment",l:"Product Requirement"},
+ {k:"Monthly Requirment",l:"Monthly Requirement",n:1},{k:"Industry",l:"Industry"},{k:"Payment Terms",l:"Payment Terms"},
+ {k:"Source",l:"Source",o:SOURCES}];
+const $=i=>document.getElementById(i);
+$("ff").innerHTML=F.map((f,i)=>`<div><label for="f${i}">${f.l}${f.r?" *":""}</label>${f.o
+ ?`<select id="f${i}" data-k="${f.k}">${f.o.map(s=>`<option${s===SOURCE?" selected":""}>${s}</option>`).join("")}</select>`
+ :`<input id="f${i}" data-k="${f.k}" type="${f.t||"text"}">`}</div>`).join("");
 
-const form = document.getElementById("enquiryForm");
-const btn = document.getElementById("submitBtn");
-const msg = document.getElementById("formMessage");
-const iframe = document.getElementById("hidden_iframe");
+const show=(c,t)=>{$("msg").className="msg "+c;$("msg").textContent=t};
+// Pending enquiries: browser me save, baad me apne aap bheji jaati hain
+let memory=[];
+const load=()=>{try{return JSON.parse(localStorage.getItem("pendingEnq"))||memory}catch(e){return memory}};
+const store=q=>{memory=q;try{localStorage.setItem("pendingEnq",JSON.stringify(q));return true}catch(e){return false}};
 
-let submitting = false;
+async function send(row){
+ let r;
+ try{r=await fetch(URL_,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)})}
+ catch(e){throw {retry:true,message:"Network error"}}
+ if(!r.ok)throw {retry:r.status>=500||r.status===429,message:(await r.text().catch(()=>""))||("Error "+r.status)};
+}
 
-// IFRAME RESPONSE
-iframe.addEventListener("load", function() {
+let flushing=false;
+async function flush(){
+ if(flushing)return;flushing=true;
+ let q=load();
+ while(q.length){
+  try{await send(q[0])}catch(e){break}
+  q=load().slice(1);store(q);
+  if(!q.length)show("ok","Saved enquiries have been submitted.");
+ }
+ flushing=false;
+}
 
-  if (!submitting) return;
-
-  msg.style.color = "green";
-
-  msg.innerText =
-    "Thank you! Your enquiry has been submitted successfully.";
-
-  form.reset();
-
-  btn.disabled = false;
-  btn.innerText = "SUBMIT ENQUIRY";
-
-  submitting = false;
-
-});
-
-// FORM SUBMISSION
-form.addEventListener("submit", function(e) {
-
-  if (submitting) {
-    e.preventDefault();
-    return;
-  }
-
-  submitting = true;
-
-  btn.disabled = true;
-  btn.innerText = "SUBMITTING...";
-
-  msg.style.color = "#333333";
-
-  msg.innerText =
-    "Please wait, submitting your enquiry...";
-
-});
-
-</script>
-
-</body>
-</html>
+$("form").onsubmit=async ev=>{
+ ev.preventDefault();$("msg").className="msg";
+ if($("hp").value)return;
+ const row={};
+ document.querySelectorAll("[data-k]").forEach(e=>{const f=F.find(x=>x.k===e.dataset.k);let v=e.value.trim();
+  if(f.n){v=v.replace(/\D/g,"");v=v===""?null:Number(v)}else if(v==="")v=null;row[f.k]=v});
+ if(!row.Name||!row.Mobile)return show("err","Name and Mobile are required");
+ if(String(row.Mobile).length<10)return show("err","Please enter a valid mobile number");
+ $("save").disabled=true;
+ try{
+  await send(row);
+  $("form").reset();show("ok","Thank you! Your enquiry has been submitted. We will contact you soon.");
+ }catch(e){
+  if(e.retry){
+   if(store([...load(),row])){$("form").reset();show("ok","Server is not reachable. Your enquiry is saved on this device and will be sent when this page can connect.")}
+   else show("err","Server is not reachable. Please keep this page open and try again.");
+  }else show("err","Submit failed: "+e.message);
+ }finally{$("save").disabled=false}
+};
+addEventListener("online",flush);
+setInterval(flush,60000);
+flush();
+</script></body></html>
