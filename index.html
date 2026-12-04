@@ -15,6 +15,9 @@ button:disabled{opacity:.6}
 .msg{margin-top:12px;padding:10px;border-radius:6px;display:none}
 .ok{display:block;background:#e6f5ec;color:#1b7f4b}.err{display:block;background:#fbeae8;color:#c0392b}
 .hp{position:absolute;left:-9999px}
+input,select{font-size:16px;min-height:46px}
+label{font-size:14px}
+@media(max-width:600px){main{padding:12px}.card{padding:14px}.grid{grid-template-columns:1fr}button{width:100%;min-height:48px;font-size:16px}}
 </style></head><body>
 <main>
 <h2>New Enquiry</h2>
@@ -26,9 +29,10 @@ button:disabled{opacity:.6}
 </form>
 </main>
 <script>
+if(!document.querySelector('meta[name="viewport"]')){const v=document.createElement("meta");v.name="viewport";v.content="width=device-width,initial-scale=1";document.head.appendChild(v)}
 const URL_="https://mjpykdnwgkxacpafkmct.supabase.co/rest/v1/enquries";
 const KEY="sb_publishable_aBpmJIhzUUMlxoTv8MKWuw_DFYgpL0N";
-const SOURCES=["Website","IndiaMart","Google","Tradeindia","Social Media","Reference"];
+const SOURCES=["Website","Indeed","LinkedIn","Reference"];
 // Link me ?source=Indeed lagane par wahi option pehle se select hoga
 const wanted=(new URLSearchParams(location.search).get("source")||"").toLowerCase();
 const SOURCE=SOURCES.find(s=>s.toLowerCase()===wanted)||"Website";
