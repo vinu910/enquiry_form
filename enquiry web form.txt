@@ -8,15 +8,13 @@ main{max-width:900px;margin:0 auto;padding:16px}
 h2{color:var(--p);margin:8px 0 14px}
 .card{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
-input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:6px;font:inherit;background:#fff;color:inherit}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:3px}
+input,select{width:100%;min-height:46px;padding:10px;border:1px solid var(--bd);border-radius:6px;font:inherit;font-size:16px;background:#fff;color:inherit}
 button{background:var(--p);color:#fff;border:0;border-radius:6px;padding:10px 20px;cursor:pointer;font:inherit;margin-top:16px}
 button:disabled{opacity:.6}
 .msg{margin-top:12px;padding:10px;border-radius:6px;display:none}
 .ok{display:block;background:#e6f5ec;color:#1b7f4b}.err{display:block;background:#fbeae8;color:#c0392b}
 .hp{position:absolute;left:-9999px}
-input,select{font-size:16px;min-height:46px}
-label{font-size:14px}
 @media(max-width:600px){main{padding:12px}.card{padding:14px}.grid{grid-template-columns:1fr}button{width:100%;min-height:48px;font-size:16px}}
 </style></head><body>
 <main>
