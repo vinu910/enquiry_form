@@ -27,16 +27,15 @@ button:disabled{opacity:.6}
 </form>
 </main>
 <script>
-if(!document.querySelector('meta[name="viewport"]')){const v=document.createElement("meta");v.name="viewport";v.content="width=device-width,initial-scale=1";document.head.appendChild(v)}
 const URL_="https://mjpykdnwgkxacpafkmct.supabase.co/rest/v1/enquries";
 const KEY="sb_publishable_aBpmJIhzUUMlxoTv8MKWuw_DFYgpL0N";
 const SOURCES=["Website","IndiaMart","Google","Tradmart","Social media","Reference"];
-// Link me ?source=Indeed lagane par wahi option pehle se select hoga
+// Link me ?source=Google lagane par wahi option pehle se select hoga
 const wanted=(new URLSearchParams(location.search).get("source")||"").toLowerCase();
 const SOURCE=SOURCES.find(s=>s.toLowerCase()===wanted)||"Website";
 const TERMS=["Advance","Cash","30 Days","45 Days","60 Days","90 Days"];
 const F=[
- {k:"Name",l:"Name",r:1},{k:"Company Name",l:"Company Name"},{k:"Department",l:"Department"},
+ {k:"Name",l:"Name",r:1},{k:"Company Name",l:"Company Name"},{k:"Address",l:"Address"},{k:"Department",l:"Department"},
  {k:"Mobile",l:"Mobile",n:1,r:1,t:"tel"},{k:"Email",l:"Email",t:"email"},{k:"Product Requirment",l:"Product Requirement"},
  {k:"Monthly Requirment",l:"Monthly Requirement",n:1},{k:"Industry",l:"Industry"},{k:"Payment Terms",l:"Payment Terms",o:TERMS,p:"Select"},
  {k:"Source",l:"Source",o:SOURCES}];
