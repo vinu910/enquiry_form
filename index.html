@@ -1,9 +1,14 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Send Enquiry</title>
 <style>
 :root{--p:#4a0e2e;--bd:#e4dce1;--mut:#7d6a74}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f6f3f5;color:#2a1a23}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f6f3f5;color:#2a1a23}
 main{max-width:900px;margin:0 auto;padding:16px}
 h2{color:var(--p);margin:8px 0 14px}
 .card{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:18px}
@@ -13,99 +18,201 @@ input,select{width:100%;min-height:46px;padding:10px;border:1px solid var(--bd);
 button{background:var(--p);color:#fff;border:0;border-radius:6px;padding:10px 20px;cursor:pointer;font:inherit;margin-top:16px}
 button:disabled{opacity:.6}
 .msg{margin-top:12px;padding:10px;border-radius:6px;display:none}
-.ok{display:block;background:#e6f5ec;color:#1b7f4b}.err{display:block;background:#fbeae8;color:#c0392b}
+.ok{display:block;background:#e6f5ec;color:#1b7f4b}
+.err{display:block;background:#fbeae8;color:#c0392b}
 .hp{position:absolute;left:-9999px}
-@media(max-width:600px){main{padding:12px}.card{padding:14px}.grid{grid-template-columns:1fr}button{width:100%;min-height:48px}}
-</style></head><body>
+@media(max-width:600px){
+main{padding:12px}
+.card{padding:14px}
+.grid{grid-template-columns:1fr}
+button{width:100%;min-height:48px}
+}
+</style>
+</head>
+<body>
 <main>
 <h2>New Enquiry</h2>
 <form class="card" id="form" novalidate>
- <div class="grid" id="ff"></div>
- <input class="hp" id="hp" tabindex="-1" autocomplete="off">
- <button id="save" type="submit">Submit Enquiry</button>
- <div id="msg" class="msg" role="status"></div>
+<div class="grid" id="ff"></div>
+<input class="hp" id="hp" tabindex="-1" autocomplete="off">
+<button id="save" type="submit">Submit Enquiry</button>
+<div id="msg" class="msg" role="status"></div>
 </form>
 </main>
+
 <script>
 const SHEET_URL="YAHAN_APNA_EXEC_URL_PASTE_KAREIN";
 const URL_="https://mjpykdnwgkxacpafkmct.supabase.co/rest/v1/enquries";
 const KEY="sb_publishable_aBpmJIhzUUMlxoTv8MKWuw_DFYgpL0N";
+
 const SOURCES=["Website","IndiaMart","Google","Tradmart","Social media","Reference"];
 const wanted=(new URLSearchParams(location.search).get("source")||"").toLowerCase();
 const SOURCE=SOURCES.find(s=>s.toLowerCase()===wanted)||"Website";
 const TERMS=["Advance","Cash","30 Days","45 Days","60 Days","90 Days"];
+
 // k = Supabase column, s = Google Sheet field
 const F=[
- {k:"Name",s:"name",l:"Name",r:1},
- {k:"Company Name",s:"company",l:"Company Name"},
- {k:"Address",s:"address",l:"Address"},
- {k:"Department",s:"department",l:"Department"},
- {k:"Mobile",s:"mobile",l:"Mobile",n:1,r:1,t:"tel"},
- {k:"Email",s:"email",l:"Email",t:"email"},
- {k:"Product Requirment",s:"productRequirement",l:"Product Requirement"},
- {k:"Monthly Requirment",s:"monthlyRequirement",l:"Monthly Requirement",n:1},
- {k:"Payment Terms",s:"paymentTerms",l:"Payment Terms",o:TERMS,p:"Select"},
- {k:"Industry",s:"industry",l:"Industry"},
- {k:"Source",s:"source",l:"Source",o:SOURCES}];
+{k:"Name",s:"name",l:"Name",r:1},
+{k:"Company Name",s:"company",l:"Company Name"},
+{k:"Address",s:"address",l:"Address"},
+{k:"Designation",s:"designation",l:"Designation"},
+{k:"Mobile",s:"mobile",l:"Mobile",n:1,r:1,t:"tel"},
+{k:"Email",s:"email",l:"Email",t:"email"},
+{k:"Product Requirment",s:"productRequirement",l:"Product Requirement"},
+{k:"Monthly Requirment",s:"monthlyRequirement",l:"Monthly Requirement",n:1},
+{k:"Payment Terms",s:"paymentTerms",l:"Payment Terms",o:TERMS,p:"Select"},
+{k:"Industry",s:"industry",l:"Industry"},
+{k:"Source",s:"source",l:"Source",o:SOURCES}
+];
+
 const $=i=>document.getElementById(i);
+
 $("ff").innerHTML=F.map((f,i)=>{
- const field=f.o
-  ?'<select id="f'+i+'" data-k="'+f.k+'">'+(f.p?'<option value="">'+f.p+'</option>':'')+f.o.map(s=>'<option'+(f.k==="Source"&&s===SOURCE?' selected':'')+'>'+s+'</option>').join("")+'</select>'
-  :'<input id="f'+i+'" data-k="'+f.k+'" type="'+(f.t||"text")+'">';
- return '<div><label for="f'+i+'">'+f.l+(f.r?" *":"")+'</label>'+field+'</div>';
+const field=f.o
+?'<select id="f'+i+'" data-k="'+f.k+'">'+
+(f.p?'<option value="">'+f.p+'</option>':'')+
+f.o.map(s=>'<option'+(f.k==="Source"&&s===SOURCE?' selected':'')+'>'+s+'</option>').join("")+
+'</select>'
+:'<input id="f'+i+'" data-k="'+f.k+'" type="'+(f.t||"text")+'">';
+return '<div><label for="f'+i+'">'+f.l+(f.r?" *":"")+'</label>'+field+'</div>';
 }).join("");
 
-const show=(c,t)=>{$("msg").className="msg "+c;$("msg").textContent=t};
+const show=(c,t)=>{
+$("msg").className="msg "+c;
+$("msg").textContent=t;
+};
+
 let memory=[];
-const load=()=>{try{return JSON.parse(localStorage.getItem("pendingEnq"))||memory}catch(e){return memory}};
-const store=q=>{memory=q;try{localStorage.setItem("pendingEnq",JSON.stringify(q));return true}catch(e){return false}};
+
+const load=()=>{
+try{return JSON.parse(localStorage.getItem("pendingEnq"))||memory}
+catch(e){return memory}
+};
+
+const store=q=>{
+memory=q;
+try{
+localStorage.setItem("pendingEnq",JSON.stringify(q));
+return true;
+}catch(e){return false}
+};
 
 function sendSheet(row){
- const body=new URLSearchParams();
- F.forEach(f=>body.append(f.s,row[f.k]??""));
- fetch(SHEET_URL,{method:"POST",mode:"no-cors",body,keepalive:true}).catch(()=>{});
+const body=new URLSearchParams();
+F.forEach(f=>body.append(f.s,row[f.k]??""));
+fetch(SHEET_URL,{
+method:"POST",
+mode:"no-cors",
+body,
+keepalive:true
+}).catch(()=>{});
 }
 
 async function send(row){
- let r;
- try{r=await fetch(URL_,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)})}
- catch(e){throw {retry:true,message:"Network error"}}
- if(!r.ok)throw {retry:r.status>=500||r.status===429,message:(await r.text().catch(()=>""))||("Error "+r.status)};
- sendSheet(row);
+let r;
+try{
+r=await fetch(URL_,{
+method:"POST",
+headers:{
+apikey:KEY,
+"Content-Type":"application/json",
+Prefer:"return=minimal"
+},
+body:JSON.stringify(row)
+});
+}catch(e){
+throw {retry:true,message:"Network error"};
+}
+
+if(!r.ok){
+throw {
+retry:r.status>=500||r.status===429,
+message:(await r.text().catch(()=>""))||("Error "+r.status)
+};
+}
+
+sendSheet(row);
 }
 
 let flushing=false;
+
 async function flush(){
- if(flushing)return;flushing=true;
- let q=load();
- while(q.length){
-  try{await send(q[0])}catch(e){break}
-  q=load().slice(1);store(q);
-  if(!q.length)show("ok","Saved enquiries have been submitted.");
- }
- flushing=false;
+if(flushing)return;
+flushing=true;
+
+let q=load();
+
+while(q.length){
+try{
+await send(q[0]);
+}catch(e){
+break;
+}
+
+q=load().slice(1);
+store(q);
+
+if(!q.length){
+show("ok","Saved enquiries have been submitted.");
+}
+}
+
+flushing=false;
 }
 
 $("form").onsubmit=async ev=>{
- ev.preventDefault();$("msg").className="msg";
- if($("hp").value)return;
- const row={};
- document.querySelectorAll("[data-k]").forEach(e=>{const f=F.find(x=>x.k===e.dataset.k);let v=e.value.trim();
-  if(f.n){v=v.replace(/\D/g,"");v=v===""?null:Number(v)}else if(v==="")v=null;row[f.k]=v});
- if(!row.Name||!row.Mobile)return show("err","Name and Mobile are required");
- if(String(row.Mobile).length<10)return show("err","Please enter a valid mobile number");
- $("save").disabled=true;
- try{
-  await send(row);
-  $("form").reset();show("ok","Thank you! Your enquiry has been submitted.");
- }catch(e){
-  if(e.retry){
-   if(store([...load(),row])){$("form").reset();show("ok","Server is not reachable. Your enquiry is saved on this device and will be sent later.")}
-   else show("err","Server is not reachable. Please try again.");
-  }else show("err","Submit failed: "+e.message);
- }finally{$("save").disabled=false}
+ev.preventDefault();
+$("msg").className="msg";
+
+if($("hp").value)return;
+
+const row={};
+
+document.querySelectorAll("[data-k]").forEach(e=>{
+const f=F.find(x=>x.k===e.dataset.k);
+let v=e.value.trim();
+
+if(f.n){
+v=v.replace(/\D/g,"");
+v=v===""?null:Number(v);
+}else if(v===""){
+v=null;
+}
+
+row[f.k]=v;
+});
+
+if(!row.Name||!row.Mobile)
+return show("err","Name and Mobile are required");
+
+if(String(row.Mobile).length<10)
+return show("err","Please enter a valid mobile number");
+
+$("save").disabled=true;
+
+try{
+await send(row);
+$("form").reset();
+show("ok","Thank you! Your enquiry has been submitted.");
+}catch(e){
+if(e.retry){
+if(store([...load(),row])){
+$("form").reset();
+show("ok","Server is not reachable. Your enquiry is saved on this device and will be sent later.");
+}else{
+show("err","Server is not reachable. Please try again.");
+}
+}else{
+show("err","Submit failed: "+e.message);
+}
+}finally{
+$("save").disabled=false;
+}
 };
+
 addEventListener("online",flush);
 setInterval(flush,60000);
 flush();
-</script></body></html>
+</script>
+</body>
+</html>
